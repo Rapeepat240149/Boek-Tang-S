@@ -1,4 +1,4 @@
-const CACHE='withdrawal-tracker-v18-2';
+const CACHE='withdrawal-tracker-v18-3';
 const ASSETS=['./manifest.json','./icon.svg','./icon-192.png','./icon-512.png',...[0,1,2,3,4,5,6,7].map(i=>'./beasts/b'+i+'.webp')];
 const CDN_HOST='cdn.jsdelivr.net';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});
@@ -8,7 +8,7 @@ self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(url.origin===location.origin){
-    if(req.mode==='navigate'||url.pathname.endsWith('/index.html')||url.pathname.endsWith('/')){e.respondWith(networkFirst(req));return}
+    if(req.mode==='navigate'||url.pathname.endsWith('/index.html')||url.pathname.endsWith('/')||url.pathname.endsWith('/script.js')||url.pathname.endsWith('/sw.js')){e.respondWith(networkFirst(req));return}
     e.respondWith(staleWhileRevalidate(req));return;
   }
   if(url.hostname===CDN_HOST)e.respondWith(cacheFirst(req));
